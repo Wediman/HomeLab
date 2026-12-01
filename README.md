@@ -34,3 +34,12 @@ What this lab lets me practice:
 honest about what works and what's still in progress.
 
 **Next up:** fix Wazuh log forwarding, then backups.
+
+
+## Hardware
+
+| Device | Role | Notes |
+|--------|------|-------|
+| ASUS RT-AX1800S | Router / firewall / WiFi (all VLANs) | Flashed with OpenWrt; chosen for OpenWrt support and VLAN capability |
+| HP 260 G2 mini | Docker host (VLAN20) | i3-6100U, 24GB RAM, 128GB SSD, Ubuntu Server 26.04 LTS; repurposed low-power mini PC |
+| Desktop PC | Admin workstation (VLAN10) | Ryzen 5 5600, 16GB RAM, RTX 2080, Fedora 45 |
