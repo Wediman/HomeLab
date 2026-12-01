@@ -28,3 +28,6 @@ What this lab lets me practice:
   behind a TLS reverse proxy.
 - **Documentation.** Writing everything down, including what went
   wrong.
+
+**Status:** Phase 1, the initial build. The [Roadmap](#roadmap) is
+honest about what works and what's still in progress.
