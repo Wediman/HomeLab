@@ -29,5 +29,5 @@ What this lab lets me practice:
 - **Documentation.** Writing everything down, including what went
   wrong.
 
-**Status:** Phase 1, the initial build. The [Roadmap](roadmap) is
+**Status:** Phase 1, the initial build. The [Roadmap](roadmap.md) is
 honest about what works and what's still in progress.
