@@ -66,12 +66,12 @@ Rule: finish each phase and pass its Verify step before starting the next.
 ## Phase 5: Container Platform & Core Services
 
 - [x] Install Docker Engine + Compose plugin (official repository)
-- [ ] Configure Docker log rotation (`max-size 10m`, `max-file 3`)
-- [ ] Deploy Portainer
+- [x] Configure Docker log rotation (`max-size 10m`, `max-file 3`)
+- [x] Deploy Portainer
 - [x] Deploy AdGuard Home on VLAN20; point all VLAN DHCP to it; encrypted upstream (DoH/DoT)
 - [x] OpenWrt: redirect/block port 53 bypass attempts
-- [ ] Deploy Caddy on an isolated proxy network with automatic TLS
-- [ ] Deploy Vaultwarden behind Caddy; move your password vault here
+- [x] Deploy Caddy on an isolated proxy network with automatic TLS
+- [x] Deploy Vaultwarden behind Caddy; move your password vault here
 - [ ] Deploy Prometheus + Grafana + Alertmanager (host/container metrics, disk alerts, health checks)
 - [ ] Store compose files in `/opt/stacks` and a private Git repo
 - [ ] **Verify:** DNS filtering works on all VLANs; HTTPS works on internal names; test alert fires
