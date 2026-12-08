@@ -56,12 +56,12 @@ Rule: finish each phase and pass its Verify step before starting the next.
 
 ## Phase 4: Storage (1TB Portable SSD)
 
-- [ ] Plug SSD into rear USB 3.0 port; confirm UASP (`lsusb -t`)
-- [ ] Format ext4, label it, mount at `/mnt/storage` via `/etc/fstab` using UUID (`nofail`)
-- [ ] Create folders: `backups`, `photos`, `docs`, `media`, `wazuh`
-- [ ] Set up SMART checks (`smartd`) and disk-space alerts
+- [x] Plug SSD into rear USB 3.0 port; confirm UASP (`lsusb -t`) (UAS disabled for SMART)
+- [x] Format ext4, label it, mount at `/mnt/storage` via `/etc/fstab` using UUID (`nofail`)
+- [x] Create folders: `backups`, `photos`, `docs`, `media`, `wazuh`
+- [x] Set up SMART checks (`smartd`) and disk-space alerts
 - [x] Keep OS, Docker, images, and active databases on the internal 128GB SSD
-- [ ] **Verify:** reboot; disk mounts automatically; permissions correct
+- [x] **Verify:** reboot; disk mounts automatically; permissions correct
 
 ## Phase 5: Container Platform & Core Services
 
