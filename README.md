@@ -117,7 +117,7 @@ All VLANs can reach the internet. Replies to allowed connections are permitted a
 - Wazuh may strain the server's CPU. I'll measure it for a week before keeping it.
 - IPv6 and DNS-over-HTTPS bypass handling: `TODO`
 - Device discovery (printer, Alexa) across VLANs: `TODO`
-- 1TB SSD does not support SMART check.
+- 1TB HD UAS disabled for SMART
 
 ## Testing
 
