@@ -49,7 +49,7 @@ Rule: finish each phase and pass its Verify step before starting the next.
 - [x] SSH in from Desktop (VLAN10); create non-root admin user with sudo
 - [x] Harden SSH: key-only login, disable root login
 - [x] Run `apt update && apt full-upgrade`; reboot
-- [ ] Enable unattended-upgrades (security only); dry run; auto-reboot window (e.g. 04:00)
+- [x] Enable unattended-upgrades (security only); dry run; auto-reboot window (e.g. 04:00)
 - [x] Enable `ufw`: SSH from VLAN10 only; allow 53/80/443 as needed
 - [x] Set hostname, timezone, NTP; install `curl`, `htop`, `git`, `smartmontools`
 - [ ] **Verify:** SSH works from VLAN10 only; password login refused; auto-update dry run succeeds
@@ -72,7 +72,7 @@ Rule: finish each phase and pass its Verify step before starting the next.
 - [x] OpenWrt: redirect/block port 53 bypass attempts
 - [x] Deploy Caddy on an isolated proxy network with automatic TLS
 - [x] Deploy Vaultwarden behind Caddy; move your password vault here
-- [ ] Deploy Prometheus + Grafana + Alertmanager (host/container metrics, disk alerts, health checks)
+- [x] Deploy Prometheus + Grafana + Alertmanager (host/container metrics, disk alerts, health checks)
 - [ ] Store compose files in `/opt/stacks` and a private Git repo
 - [ ] **Verify:** DNS filtering works on all VLANs; HTTPS works on internal names; test alert fires
 
