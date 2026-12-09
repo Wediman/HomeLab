@@ -119,6 +119,3 @@ All VLANs can reach the internet. Replies to allowed connections are permitted a
 - Device discovery (printer, Alexa) across VLANs: `TODO`
 - 1TB HD UAS disabled for SMART
 
-## Testing
-
-`TODO:` add results as they are run.
