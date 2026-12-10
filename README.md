@@ -20,21 +20,6 @@ It lets me practice:
 
 The full checklist is in the [Roadmap](roadmap.md).
 
-| Phase | Area | Status |
-|-------|------|--------|
-| 0-2 | Preparation, OpenWrt, VLANs and firewall | Done |
-| 3 | Ubuntu Server install and hardening | Mostly done |
-| 4 | Storage (1TB SSD) | Not started |
-| 5 | Docker and core services | In progress |
-| 6 | Remote access and backups | In progress |
-| 7 | Security monitoring (Wazuh) | Planned |
-| 8 | Files, photos, documents | Planned |
-| 9 | Media (Jellyfin) | Planned |
-| 10 | On-demand AI | Idea |
-| 11 | Final documentation and audit | Planned |
-
-**Next up:** backups (Phase 6), then Wazuh (Phase 7). Backups come first because the password manager holds data I can't replace.
-
 ## Hardware
 
 | Device | Role | Notes |
@@ -76,46 +61,4 @@ All VLANs can reach the internet. Replies to allowed connections are permitted a
 | Router → Wazuh (VLAN 20) | Log port only | Security logs (planned, Phase 7) |
 | Router management | VLAN 10 only | SSH and web UI limited to the admin PC |
 
-### Design Reasoning
-
-- **IoT is one-way.** Smart devices often run old firmware, so they can't start connections to anything else.
-- **Wireless reaches only DNS on the server.** Wi-Fi is the easiest place for an attacker to get in.
-- **Vaultwarden is wired-only for now.** Phone access will come later through Tailscale, not by opening the firewall.
-- **Guests get internet and nothing else.**
-- **Ports open only when needed**, never "just in case".
-- **DNS can't be skipped.** A router rule redirects or blocks outside DNS.
-
-## Services
-
-| Service | Purpose | Phase |
-|---------|---------|-------|
-| AdGuard Home | DNS filtering for all VLANs | 5 |
-| Caddy | HTTPS reverse proxy | 5 |
-| Vaultwarden | Password manager | 5 |
-| Prometheus + Grafana | Health monitoring and alerts | 5 |
-| Tailscale | Remote access with no open ports | 6 |
-| Restic | Encrypted backups | 6 |
-| Wazuh | Security log monitoring | 7 |
-| Nextcloud, Immich, Paperless-ngx | Files, photos, documents | 8 |
-| Jellyfin | Media (1080p, direct play) | 9 |
-| Open WebUI + Ollama | On-demand AI on the desktop GPU | 10 |
-
-## Key Decisions
-
-- **Restic for backups:** one simple tool that works with cloud storage later. Borg and Kopia were the alternatives.
-- **Wazuh for security monitoring:** the lightest full SIEM. It runs single-node with short retention and its data on the 1TB disk. If it's too heavy for the server's 2-core CPU, I'll switch to Grafana Loki.
-- **Automatic security updates** with a scheduled reboot window. Containers are updated manually after review.
-- **Storage split:** OS, Docker and databases on the internal SSD; bulk data on the 1TB SSD.
-- **Router configured offline:** I set it up over SSH with the internet unplugged.
-- **AI runs on the desktop:** the server's CPU is too weak, so the desktop wakes on demand.
-
-## Known Risks
-
-- One server and one USB disk are single points of failure.
-- DNS runs on the server. If it's down, DNS filtering stops.
-- No offsite backup yet.
-- Wazuh may strain the server's CPU. I'll measure it for a week before keeping it.
-- IPv6 and DNS-over-HTTPS bypass handling: `TODO`
-- Device discovery (printer, Alexa) across VLANs: `TODO`
-- 1TB HD UAS disabled for SMART
 
