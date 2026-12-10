@@ -11,7 +11,7 @@ It lets me practice:
 - **Network segmentation:** five VLANs with default-deny firewall rules
 - **Self-hosting:** running and securing services behind HTTPS
 - **Backups and recovery:** encrypted backups with tested restores
-- **Security monitoring:** central logging and alerts with Wazuh
+- **Security monitoring:** central logging and alerts
 - **Documentation:** including what went wrong
 
 ## Current Status
@@ -24,7 +24,7 @@ The full checklist is in the [Roadmap](roadmap.md).
 |--------|------|-------|
 | ASUS RT-AX1800S | Router, firewall, Wi-Fi | Flashed with OpenWrt |
 | HP 260 G2 mini | Docker server (VLAN 20) | i3-6100U, 24GB RAM, 128GB SSD, Ubuntu Server 26.04 LTS |
-| 1TB portable SSD | Storage | Backups, photos, documents, media, Wazuh data |
+| 1TB portable SSD | Storage | Backups, photos, documents, media |
 | Desktop PC | Admin workstation (VLAN 10) | Ryzen 5 5600, 16GB RAM, RTX 2080, Fedora 45 |
 
 ## Network Design
@@ -47,7 +47,7 @@ All VLANs can reach the internet. Replies to allowed connections are permitted a
 
 | From → To | Allowed | Why |
 |-----------|---------|-----|
-| VLAN 10 → 20 | SSH (TCP 22), HTTPS to Caddy | Server admin and Vaultwarden |
+| VLAN 10 → 20 | SSH (TCP 22), Reverse proxy | Server admin and Docker services |
 | VLAN 10 → 30 | Yes | Reach printer and IoT devices |
 | VLAN 20 → 30 | Yes | Server can reach IoT devices |
 | VLAN 40 → 30 | Yes | Phones and laptops control IoT |
