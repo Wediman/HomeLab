@@ -1,7 +1,5 @@
 # 🏠 Homelab: OpenWrt, VLANs & Self-Hosting
 
-A segmented home network where my smart switch isn't allowed to talk to my password manager. That's the healthiest boundary in the house.
-
 **In one sentence:** one router splits my home network into five separate zones, and a small server runs my private services (DNS filtering, password manager, backups, security monitoring) behind strict firewall rules.
 
 ## Why I Built This
