@@ -3,7 +3,7 @@
 - Adguard Home
 - Caddy/Traefik
 - Portainer
-- Grafana + alertmanager
+- Grafana + alertmanager + Prometheus
 - Grafana Loki + Alloy + Crowdsec
 - Discord (for alert receiver)
 - Tailscale
