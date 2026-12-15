@@ -59,3 +59,9 @@ All VLANs can reach the internet. Replies to allowed connections are permitted a
 | Router management | VLAN 10 only | SSH and web UI limited to the admin PC |
 
 
+### Services
+- Adguard Home
+- Caddy
+- Vaultwarden
+- Grafana + Loki + alertmanager
+- Prometheus
