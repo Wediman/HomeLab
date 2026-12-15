@@ -63,5 +63,8 @@ All VLANs can reach the internet. Replies to allowed connections are permitted a
 - Adguard Home
 - Caddy
 - Vaultwarden
-- Grafana + Loki + alertmanager
-- Prometheus
+- Grafana + Prometheus
+- Grafana Loki + Crowdsec
+- Tailscale
+- Portainer
+- Restic + Diun
