@@ -56,7 +56,6 @@ All VLANs can reach the internet. Replies to allowed connections are permitted a
 | VLAN 30/40/50 → 20 | DNS only (port 53) | AdGuard Home DNS filtering |
 | VLAN 30/40/50 → 10 | Denied | Protect the admin PC |
 | VLAN 10/20 → 40/50 | Denied | Trusted networks don't reach wireless devices |
-| Router → Wazuh (VLAN 20) | Log port only | Security logs (planned, Phase 7) |
 | Router management | VLAN 10 only | SSH and web UI limited to the admin PC |
 
 
