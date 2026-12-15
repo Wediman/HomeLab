@@ -24,7 +24,7 @@ The full checklist is in the [Roadmap](roadmap.md).
 |--------|------|-------|
 | ASUS RT-AX1800S | Router, firewall, Wi-Fi | Flashed with OpenWrt |
 | HP 260 G2 mini | Docker server (VLAN 20) | i3-6100U, 24GB RAM, 128GB SSD, Ubuntu Server 26.04 LTS |
-| 1TB portable SSD | Storage | Backups, photos, documents, media |
+| 1TB portable HD | Storage | Backups, photos, documents, media |
 | Desktop PC | Admin workstation (VLAN 10) | Ryzen 5 5600, 16GB RAM, RTX 2080, Fedora 45 |
 
 ## Network Design
