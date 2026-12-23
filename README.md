@@ -20,7 +20,7 @@ I also plan to use it to explore locally hosted LLMs, fine-tuning, and deploymen
 | Desktop PC      | Admin workstation (VLAN 1) | Ryzen 7 3700x, 16GB RAM, RTX 2080 Super 8GB, 1TB M.2, Pop_OS     |
 | Local LLM *WIP* | Inference (VLAN5)          | Ryzen 5 5500F, RTX 3060 12GB, 1TB M.2, Ububtu OS  |
 
-## Network topology
+## Network Topology
 
 ![Homelab network diagram](docs/images/Network_topology.png)
 
@@ -50,6 +50,7 @@ I also plan to use it to explore locally hosted LLMs, fine-tuning, and deploymen
 
 > All VLANs can reach the internet. Replies to allowed connections are permitted automatically (stateful firewall).
 
+## What's Running
 | Service     | Purpose                                                                                                           |
 | ---------------- | -------------------------------------------------------------------------------------------------------------- |
 | AdGuard     | DNS filtering.                                                                                                    |
