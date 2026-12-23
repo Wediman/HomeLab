@@ -64,3 +64,4 @@ I also plan to use it to explore locally hosted LLMs, fine-tuning, and deploymen
 | Open WebUI  | Local AI web interface.                                                                                           |
 | Portainer   | Provides a web interface for managing Docker containers and resources.                                            |
 | Vaultwarden | A lightweight, self-hosted server compatible with Bitwarden clients.                                              |
+| Tailscale | Lets you securely connect to your homelab from your devices, without ports open |
