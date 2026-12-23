@@ -23,10 +23,10 @@
 
 ```
 
-## Docker 
+## Docker Compose
 
 *Caddy*
-`````yaml
+```yaml
 services:
   caddy:
     image: caddy:2
@@ -45,7 +45,7 @@ services:
 networks:
   proxy:
     external: true
-`````
+```
 
 *CaddyFile*
 ```
@@ -81,7 +81,7 @@ ai.example.com {
 ```
 
 *Adguard Home*
-`````yaml
+```yaml
 services:
   adguardhome:
     image: adguard/adguardhome:v0.107.78
@@ -100,10 +100,10 @@ services:
 networks:
   proxy:
     external: true
-`````
+```
 
 *Crowdsec*
-`````yaml
+```yaml
 services:
   crowdsec:
     image: crowdsecurity/crowdsec:latest
@@ -121,10 +121,10 @@ services:
       - ./acquis.yaml:/etc/crowdsec/acquis.yaml:ro
       - /var/log/auth.log:/var/log/auth.log:ro
     mem_limit: 384m
-`````
+```
 
 *Diun Compose.yaml*
-`````yaml
+```yaml
 services:
   diun:
     image: crazymax/diun:latest
@@ -142,10 +142,10 @@ services:
     volumes:
       - ./data:/data
       - /var/run/docker.sock:/var/run/docker.sock:ro
-`````
+```
 
 *Loki*
-`````yaml
+```yaml
 services:
   loki:
     image: grafana/loki:latest
@@ -171,10 +171,10 @@ networks:
   monitoring:
     external: true
     name: monitoring_monitoring
-`````
+```
 
-*Monitoring compose.yaml*
-`````yaml
+*Monitoring*
+```yaml
 services:
   prometheus:
     image: prom/prometheus:latest
@@ -235,10 +235,10 @@ networks:
   monitoring:
   proxy:
     external: true
-`````
+```
 
 *Open WebUI*
-`````yaml
+```yaml
 services:
   open-webui:
     image: ghcr.io/open-webui/open-webui:main
@@ -257,10 +257,10 @@ services:
 networks:
   proxy:
     external: true
-`````
+```
 
 *Portainer*
-`````yaml
+```yaml
 services:
   portainer:
     image: portainer/portainer-ce:lts
@@ -275,10 +275,10 @@ services:
 networks:
   proxy:
     external: true
-`````
+```
 
 *Vaultwarden*
-`````yaml
+```yaml
 services:
   vaultwarden:
     image: vaultwarden/server:latest
@@ -295,4 +295,4 @@ services:
 networks:
   proxy:
     external: true
-`````
+```
