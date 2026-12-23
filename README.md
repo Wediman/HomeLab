@@ -1,6 +1,6 @@
 # 🏠 Homelab: OpenWrt, VLANs & Self-Hosting
 
-**In one sentence:** One router segments my home network into four zones, while a small server hosts private services and a dedicated AI PC handles local LLM inference, all protected by strict firewall rules.
+**In one sentence:** One router segments my home network into five zones, while a small server hosts private services and a dedicated AI PC handles local LLM inference(WIP), all protected by strict firewall rules.
 
 ## Why I Built This
 
@@ -20,7 +20,7 @@ I come from an IT background and hold a CompTIA Security+. Certifications only g
 
 ## Network topology
 
-![Homelab network diagram](docs/images/homelab-topology.png)
+![Homelab network diagram](docs/images/Screenshot_2026-12-23_09-29-14.png)
 
 > The router splits the network into four VLANs (separate virtual networks). Each has its own firewall zone and address range. Traffic between zones is **blocked by default**, and I open only the paths each device needs.
 
