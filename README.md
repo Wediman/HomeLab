@@ -4,7 +4,9 @@
 
 ## Why I Built This
 
-I come from an IT background and hold a CompTIA Security+. Certifications only go so far, so I built a small real-world environment to break things safely, fix them, and write down what I learned.
+I come from an IT background and hold a CompTIA Security+ certification. Certifications provide a strong foundation, but hands-on experience matters too. I built this homelab as a safe, practical environment to experiment, troubleshoot, and document what I learn.
+
+I also plan to use it to explore locally hosted LLMs, fine-tuning, and deployment—building my skills with a focus on running and managing AI systems locally.
 
 > *If you have any advice or recommendations for improving my homelab, I’d be happy to hear them.*
 
@@ -15,8 +17,8 @@ I come from an IT background and hold a CompTIA Security+. Certifications only g
 | ASUS RT-AX1800S | Router, firewall, Wi-Fi    | Flashed with OpenWrt                                   |
 | HP 260 G2 mini  | Docker server (VLAN 2)     | i3-6100U, 24GB RAM, 128GB SSD, Ubuntu Server 26.04 LTS |
 | 1TB portable HD | Storage                    | Backups, photos, documents, media                      |
-| Desktop PC      | Admin workstation (VLAN 1) | Ryzen 7 3700x, 16GB RAM, RTX 2080, Pop_OS              |
-| Local LLM       | Inference (VLAN5)          | Ryzen 5 5500F, RTX 3060 12GB VRAM, Ububtu OS (In progress) |
+| Desktop PC      | Admin workstation (VLAN 1) | Ryzen 7 3700x, 16GB RAM, RTX 2080 Super 8GB, 1TB M.2, Pop_OS     |
+| Local LLM *WIP* | Inference (VLAN5)          | Ryzen 5 5500F, RTX 3060 12GB, 1TB M.2, Ububtu OS  |
 
 ## Network topology
 
@@ -43,7 +45,7 @@ I come from an IT background and hold a CompTIA Security+. Certifications only g
 | VLAN 3 → VLAN 4    | Denied                      | IoT cannot start connections to home devices |
 | VLAN 1/3/4 → VLAN 2 | DNS only (port 53)          | AdGuard Home DNS filtering                  |
 | VLAN 3/4 → VLAN 1  | Denied                      | Protect the admin PC                         |
-| VLAN 2 → VLAN 5    | Ollama only (port 11434)    | Local LLM inference                          |
+| VLAN 1/2 → VLAN 5  | Ollama only (port 11434)    | Local LLM inference                          |
 | Router management  | VLAN 10 only                | SSH and web UI limited to the admin PC       |
 
 > All VLANs can reach the internet. Replies to allowed connections are permitted automatically (stateful firewall).
