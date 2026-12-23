@@ -32,7 +32,7 @@ I also plan to use it to explore locally hosted LLMs, fine-tuning, and deploymen
 | 2   | Server  | Wired (LAN2)  | High   | Docker services              |
 | 3   | IoT     | 2.4 GHz Wi-Fi | Low    | Printer, Alexa, smart switch |
 | 4   | Home    | 5 GHz Wi-Fi   | Medium | Phones, laptops              |
-| 5   | LLM     | Wired (LAN3)  | High   | Local LLM inference          |
+| 5 *WIP* | LLM     | Wired (LAN3)  | High   | Local LLM inference          |
 
 ## Firewall Rules
 
