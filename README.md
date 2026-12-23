@@ -1,70 +1,49 @@
 # 🏠 Homelab: OpenWrt, VLANs & Self-Hosting
 
-**In one sentence:** one router splits my home network into five separate zones, and a small server runs my private services (DNS filtering, password manager, backups, security monitoring) behind strict firewall rules.
+**In one sentence:** One router segments my home network into four zones, while a small server hosts private services and a dedicated AI PC handles local LLM inference, all protected by strict firewall rules.
 
 ## Why I Built This
 
 I come from an IT background and hold a CompTIA Security+. Certifications only go so far, so I built a small real-world environment to break things safely, fix them, and write down what I learned.
 
-It lets me practice:
-
-- **Network segmentation:** five VLANs with default-deny firewall rules
-- **Self-hosting:** running and securing services behind HTTPS
-- **Backups and recovery:** encrypted backups with tested restores
-- **Security monitoring:** central logging and alerts
-- **Documentation:** including what went wrong
-
-## Current Status
-
-The full checklist is in the [Roadmap](roadmap.md).
+> *If you have any advice or recommendations for improving my homelab, I’d be happy to hear them.*
 
 ## Hardware
 
-| Device | Role | Notes |
-|--------|------|-------|
-| ASUS RT-AX1800S | Router, firewall, Wi-Fi | Flashed with OpenWrt |
-| HP 260 G2 mini | Docker server (VLAN 20) | i3-6100U, 24GB RAM, 128GB SSD, Ubuntu Server 26.04 LTS |
-| 1TB portable HD | Storage | Backups, photos, documents, media |
-| Desktop PC | Admin workstation (VLAN 10) | Ryzen 5 5600, 16GB RAM, RTX 2080, Fedora 45 |
+| Device          | Role                       | Notes                                                  |
+| --------------- | -------------------------- | ------------------------------------------------------ |
+| ASUS RT-AX1800S | Router, firewall, Wi-Fi    | Flashed with OpenWrt                                   |
+| HP 260 G2 mini  | Docker server (VLAN 2)     | i3-6100U, 24GB RAM, 128GB SSD, Ubuntu Server 26.04 LTS |
+| 1TB portable HD | Storage                    | Backups, photos, documents, media                      |
+| Desktop PC      | Admin workstation (VLAN 1) | Ryzen 7 3700x, 16GB RAM, RTX 2080, Pop_OS              |
+| Local LLM       | Inference (VLAN5)          | Ryzen 5 5500F, RTX 3060 12GB VRAM, Ububtu OS (In progress) |
 
-## Network Design
+## Network topology
 
-The router splits the network into five VLANs (separate virtual networks). Each has its own firewall zone and address range. Traffic between zones is **blocked by default**, and I open only the paths each device needs.
+![Homelab network diagram](docs/images/homelab-topology.png)
 
-> Subnets shown are examples and differ from my real network.
+> The router splits the network into four VLANs (separate virtual networks). Each has its own firewall zone and address range. Traffic between zones is **blocked by default**, and I open only the paths each device needs.
 
-| VLAN | Name | Subnet | Connection | Trust | Purpose |
-|------|------|--------|------------|-------|---------|
-| 10 | Desktop | 10.10.10.0/24 | Wired (LAN1) | High | Admin workstation |
-| 20 | Server | 10.10.20.0/24 | Wired (LAN2) | High | Docker services |
-| 30 | IoT | 10.10.30.0/24 | 2.4 GHz Wi-Fi | Low | Printer, Alexa, smart switch |
-| 40 | Home | 10.10.40.0/24 | 5 GHz Wi-Fi | Medium | Phones, laptops |
-| 50 | Guest | 10.10.50.0/24 | 5 GHz Wi-Fi | Untrusted | Visitors |
+| VLAN | Name    | Connection    | Trust  | Purpose                      |
+| ---- | ------- | ------------- | ------ | ---------------------------- |
+| 1   | Desktop | Wired (LAN1)  | High   | Admin workstation            |
+| 2   | Server  | Wired (LAN2)  | High   | Docker services              |
+| 3   | IoT     | 2.4 GHz Wi-Fi | Low    | Printer, Alexa, smart switch |
+| 4   | Home    | 5 GHz Wi-Fi   | Medium | Phones, laptops              |
+| 5   | LLM     | Wired (LAN3)  | High   | Local LLM inference          |
 
-### Firewall Rules
+## Firewall Rules
 
-All VLANs can reach the internet. Replies to allowed connections are permitted automatically (stateful firewall).
+| From → To          | Allowed                     | Why                                          |
+| ------------------ | --------------------------- | -------------------------------------------- |
+| VLAN 1 → VLAN 2    | SSH (TCP 22), Reverse proxy | Server admin and Docker services             |
+| VLAN 1 → VLAN 3    | Yes                         | Reach printer and IoT devices                |
+| VLAN 2 → VLAN 3    | Yes                         | Server can reach IoT devices                 |
+| VLAN 4 → VLAN 3    | Yes                         | Phones and laptops control IoT               |
+| VLAN 3 → VLAN 4    | Denied                      | IoT cannot start connections to home devices |
+| VLAN 1/3/4 → VLAN 2 | DNS only (port 53)          | AdGuard Home DNS filtering                  |
+| VLAN 3/4 → VLAN 1  | Denied                      | Protect the admin PC                         |
+| VLAN 2 → VLAN 5    | Ollama only (port 11434)    | Local LLM inference                          |
+| Router management  | VLAN 10 only                | SSH and web UI limited to the admin PC       |
 
-| From → To | Allowed | Why |
-|-----------|---------|-----|
-| VLAN 10 → 20 | SSH (TCP 22), Reverse proxy | Server admin and Docker services |
-| VLAN 10 → 30 | Yes | Reach printer and IoT devices |
-| VLAN 20 → 30 | Yes | Server can reach IoT devices |
-| VLAN 40 → 30 | Yes | Phones and laptops control IoT |
-| VLAN 30 → 40 | Denied | IoT cannot start connections to home devices |
-| VLAN 30 ↔ 50 | Denied | Guests and IoT stay separate |
-| VLAN 30/40/50 → 20 | DNS only (port 53) | AdGuard Home DNS filtering |
-| VLAN 30/40/50 → 10 | Denied | Protect the admin PC |
-| VLAN 10/20 → 40/50 | Denied | Trusted networks don't reach wireless devices |
-| Router management | VLAN 10 only | SSH and web UI limited to the admin PC |
-
-
-### Services
-- Adguard Home
-- Caddy
-- Vaultwarden
-- Grafana + Prometheus
-- Grafana Loki + Crowdsec
-- Tailscale
-- Portainer
-- Restic + Diun
+> All VLANs can reach the internet. Replies to allowed connections are permitted automatically (stateful firewall).
