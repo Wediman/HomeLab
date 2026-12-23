@@ -10,6 +10,11 @@ I also plan to use it to explore locally hosted LLMs, fine-tuning, and deploymen
 
 > *If you have any advice or recommendations for improving my homelab, I’d be happy to hear them.*
 
+## Work in Progress
+- [ ] Local LLM Setup (RAM are Expensive 😤)
+
+---
+
 ## Hardware
 
 | Device          | Role                       | Notes                                                  |
