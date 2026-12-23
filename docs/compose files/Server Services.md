@@ -1,3 +1,4 @@
+## File tree
 ```
 ~
 ├── adguard/
@@ -22,7 +23,8 @@
 
 ```
 
-**Docker containers**
+## Docker 
+
 *Caddy*
 `````yaml
 services:
