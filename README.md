@@ -49,3 +49,17 @@ I also plan to use it to explore locally hosted LLMs, fine-tuning, and deploymen
 | Router management  | VLAN 10 only                | SSH and web UI limited to the admin PC       |
 
 > All VLANs can reach the internet. Replies to allowed connections are permitted automatically (stateful firewall).
+
+| Service     | Purpose                                                                                                           |
+| ---------------- | -------------------------------------------------------------------------------------------------------------- |
+| AdGuard     | DNS filtering.                                                                                                    |
+| Caddy       | Reverse proxy.                                                                                                    |
+| CrowdSec    | Watches security logs for suspicious activity.                                                                    |
+| Diun        | Monitors container image updates and can notify you when new versions are available.                              |
+| Restic      | Creates encrypted, duplicated backups. Saved <br>                                                                 |
+| Loki        | Collects and stores logs so they can be searched and explored.                                                    |
+| Prometheus  | Collects numbers about your system and services, such as usage and health, so you can monitor them over time.<br> |
+| Grafana     | Displays metrics and logs in dashboards and supports monitoring alerts.<br>                                       |
+| Open WebUI  | Local AI web interface.                                                                                           |
+| Portainer   | Provides a web interface for managing Docker containers and resources.                                            |
+| Vaultwarden | A lightweight, self-hosted server compatible with Bitwarden clients.                                              |
