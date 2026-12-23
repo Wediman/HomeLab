@@ -22,7 +22,7 @@ I also plan to use it to explore locally hosted LLMs, fine-tuning, and deploymen
 
 ## Network topology
 
-![Homelab network diagram](docs/images/Network topology.png)
+![Homelab network diagram](docs/images/Network_topology.png)
 
 > The router splits the network into four VLANs (separate virtual networks). Each has its own firewall zone and address range. Traffic between zones is **blocked by default**, and I open only the paths each device needs.
 
